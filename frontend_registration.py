@@ -68,14 +68,14 @@ class AddRegistrationDialog(QDialog):
         
         self.setLayout(layout)
 
-        def get_data(self):
-            return {
-                'customer': self.customer_input.text().strip(),
-                'registration_no': self.registration_input.text().strip(),
-                'date': self.date_input.date().toString("yyyy-MM-dd"),
-                'job_card_number': self.job_card_input.text().strip(),
-                'amount': self.amount_input.value(),
-                'mobile_no': self.mobile_input.text().strip(),
-                'model': self.model_input.text().strip(),
-                'address': self.address_input.text().strip()
-            }
+    def get_data(self):
+        return {
+            'customer': self.customer_input.text().strip(),
+            'registration_no': self.registration_input.text().strip(),
+            'date': self.date_input.date().toString("yyyy-MM-dd"),
+            'job_card_number': self.job_card_input.text().strip(),
+            'amount': self.amount_input.value(),
+            'mobile_no': self.mobile_input.text().strip(),
+            'model': self.model_input.text().strip(),
+            'address': self.address_input.text().strip()
+        }

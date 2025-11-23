@@ -1,9 +1,16 @@
 import sqlite3
+import os
 from typing import List, Tuple, Optional
 
 class Database:
-    def __init__(self, db_path: str = "data/invoices.db"):
+    def __init__(self, db_path: str = None):
         """Initialize the database"""
+        if db_path is None:
+            #basically it creates the data folder if it doesn't exist and then creates the database file in the data folder
+            base_dir = os.path.dirname(os.path.abspath(__file__))  
+            data_dir = os.path.join(base_dir, "data")
+            os.makedirs(data_dir, exist_ok=True)
+            db_path = os.path.join(data_dir, "invoices.db")
         self.db_path = db_path
         self._ensure_db()
 
